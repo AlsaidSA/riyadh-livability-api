@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-16",
+    "source": "OpenStreetMap via the Overpass API (https://overpass-api.de)",
+    "license": "ODbL 1.0 — © OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors",
+    "radius_m": 1500,
+    "method": "For each area, POIs mapped in OpenStreetMap within the radius of the area centre (an OSM place node) were counted by category. This is a radius-based proxy, not official district boundaries. Counts reflect what is mapped in OSM, which is incomplete and uneven across the city.",
+    "query": "Overpass QL built by riyadh_livability.fetch.build_query; tag mapping in CATEGORY_TAGS in the same module.",
+    "area_centres": "OSM place nodes listed in riyadh_livability/data/areas.json",
+    "is_sample_data": false
+  },
+  "areas": [
+    {
+      "id": "al-olaya",
+      "lat": 24.693086,
+      "lon": 46.684508,
+      "name_ar": "العليا",
+      "name_en": "Al Olaya",
+      "osm_id": 1236703726,
+      "osm_name_en": "Al `Ulayya",
+      "osm_type": "node",
+      "counts": {
+        "education": 4,
+        "health": 12,
+        "green": 7,
+        "transit": 55,
+        "food_retail": 162,
+        "culture": 2
+      }
+    },
+    {
+      "id": "al-malaz",
+      "lat": 24.656111,
+      "lon": 46.7275,
+      "name_ar": "الملز",
+      "name_en": "Al Malaz",
+      "osm_id": 1236703619,
+      "osm_name_en": "Al Malazz",
+      "osm_type": "node",
+      "counts": {
+        "education": 5,
+        "health": 8,
+        "green": 6,
+        "transit": 43,
+        "food_retail": 16,
+        "culture": 2
+      }
+    },
+    {
+      "id": "ad-dirah",
+      "lat": 24.6322924,
+      "lon": 46.7108023,
+      "name_ar": "الديرة",
+      "name_en": "Ad Dirah",
+      "osm_id": 1236703634,
+      "osm_name_en": "Ad Dirah",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 1,
+        "green": 11,
+        "transit": 69,
+        "food_retail": 29,
+        "culture": 5
+      }
+    },
+    {
+      "id": "al-muruj",
+      "lat": 24.7577618,
+      "lon": 46.6636732,
+      "name_ar": "المروج",
+      "name_en": "Al Muruj",
+      "osm_id": 1236703829,
+      "osm_name_en": "Al Muruj",
+      "osm_type": "node",
+      "counts": {
+        "education": 6,
+        "health": 2,
+        "green": 6,
+        "transit": 26,
+        "food_retail": 60,
+        "culture": 0
+      }
+    },
+    {
+      "id": "an-narjis",
+      "lat": 24.8340701,
+      "lon": 46.6801706,
+      "name_ar": "النرجس",
+      "name_en": "An Narjis",
+      "osm_id": 1236703433,
+      "osm_name_en": "An Narjis",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 2,
+        "green": 3,
+        "transit": 6,
+        "food_retail": 16,
+        "culture": 0
+      }
+    },
+    {
+      "id": "al-yasmin",
+      "lat": 24.816944,
+      "lon": 46.636111,
+      "name_ar": "الياسمين",
+      "name_en": "Al Yasmin",
+      "osm_id": 1236703400,
+      "osm_name_en": "Al Yasamin",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 8,
+        "green": 6,
+        "transit": 18,
+        "food_retail": 58,
+        "culture": 0
+      }
+    },
+    {
+      "id": "qurtubah",
+      "lat": 24.8131751,
+      "lon": 46.732886,
+      "name_ar": "قرطبة",
+      "name_en": "Qurtubah",
+      "osm_id": 1236703407,
+      "osm_name_en": "Qurtubah",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 0,
+        "green": 3,
+        "transit": 8,
+        "food_retail": 10,
+        "culture": 0
+      }
+    },
+    {
+      "id": "an-naseem-east",
+      "lat": 24.737778,
+      "lon": 46.840556,
+      "name_ar": "النسيم الشرقي",
+      "name_en": "An Naseem East",
+      "osm_id": 1236703719,
+      "osm_name_en": "An Nasim ash Sharqi",
+      "osm_type": "node",
+      "counts": {
+        "education": 10,
+        "health": 3,
+        "green": 3,
+        "transit": 0,
+        "food_retail": 4,
+        "culture": 0
+      }
+    },
+    {
+      "id": "al-andalus",
+      "lat": 24.7445559,
+      "lon": 46.7827182,
+      "name_ar": "الأندلس",
+      "name_en": "Al Andalus",
+      "osm_id": 1236703716,
+      "osm_name_en": "Al Andalus",
+      "osm_type": "node",
+      "counts": {
+        "education": 1,
+        "health": 1,
+        "green": 7,
+        "transit": 5,
+        "food_retail": 10,
+        "culture": 0
+      }
+    },
+    {
+      "id": "ash-shifa",
+      "lat": 24.5631207,
+      "lon": 46.6966613,
+      "name_ar": "الشفا",
+      "name_en": "Ash Shifa",
+      "osm_id": 1236703640,
+      "osm_name_en": "Ash Shifa",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 0,
+        "green": 3,
+        "transit": 0,
+        "food_retail": 7,
+        "culture": 0
+      }
+    },
+    {
+      "id": "as-suwaidi",
+      "lat": 24.5911526,
+      "lon": 46.6729634,
+      "name_ar": "السويدي",
+      "name_en": "As Suwaidi",
+      "osm_id": 1236703662,
+      "osm_name_en": "As Suwaydi",
+      "osm_type": "node",
+      "counts": {
+        "education": 17,
+        "health": 1,
+        "green": 5,
+        "transit": 39,
+        "food_retail": 15,
+        "culture": 1
+      }
+    },
+    {
+      "id": "al-badiah",
+      "lat": 24.6156185,
+      "lon": 46.6815077,
+      "name_ar": "البديعة",
+      "name_en": "Al Badi'ah",
+      "osm_id": 1236703658,
+      "osm_name_en": "Al Badi`ah",
+      "osm_type": "node",
+      "counts": {
+        "education": 2,
+        "health": 2,
+        "green": 8,
+        "transit": 31,
+        "food_retail": 6,
+        "culture": 1
+      }
+    }
+  ]
+}

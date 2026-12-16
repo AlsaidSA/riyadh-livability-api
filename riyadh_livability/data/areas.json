@@ -1,0 +1,125 @@
+{
+  "areas": [
+    {
+      "id": "al-olaya",
+      "lat": 24.693086,
+      "lon": 46.684508,
+      "name_ar": "العليا",
+      "name_en": "Al Olaya",
+      "osm_id": 1236703726,
+      "osm_name_en": "Al `Ulayya",
+      "osm_type": "node"
+    },
+    {
+      "id": "al-malaz",
+      "lat": 24.656111,
+      "lon": 46.7275,
+      "name_ar": "الملز",
+      "name_en": "Al Malaz",
+      "osm_id": 1236703619,
+      "osm_name_en": "Al Malazz",
+      "osm_type": "node"
+    },
+    {
+      "id": "ad-dirah",
+      "lat": 24.6322924,
+      "lon": 46.7108023,
+      "name_ar": "الديرة",
+      "name_en": "Ad Dirah",
+      "osm_id": 1236703634,
+      "osm_name_en": "Ad Dirah",
+      "osm_type": "node"
+    },
+    {
+      "id": "al-muruj",
+      "lat": 24.7577618,
+      "lon": 46.6636732,
+      "name_ar": "المروج",
+      "name_en": "Al Muruj",
+      "osm_id": 1236703829,
+      "osm_name_en": "Al Muruj",
+      "osm_type": "node"
+    },
+    {
+      "id": "an-narjis",
+      "lat": 24.8340701,
+      "lon": 46.6801706,
+      "name_ar": "النرجس",
+      "name_en": "An Narjis",
+      "osm_id": 1236703433,
+      "osm_name_en": "An Narjis",
+      "osm_type": "node"
+    },
+    {
+      "id": "al-yasmin",
+      "lat": 24.816944,
+      "lon": 46.636111,
+      "name_ar": "الياسمين",
+      "name_en": "Al Yasmin",
+      "osm_id": 1236703400,
+      "osm_name_en": "Al Yasamin",
+      "osm_type": "node"
+    },
+    {
+      "id": "qurtubah",
+      "lat": 24.8131751,
+      "lon": 46.732886,
+      "name_ar": "قرطبة",
+      "name_en": "Qurtubah",
+      "osm_id": 1236703407,
+      "osm_name_en": "Qurtubah",
+      "osm_type": "node"
+    },
+    {
+      "id": "an-naseem-east",
+      "lat": 24.737778,
+      "lon": 46.840556,
+      "name_ar": "النسيم الشرقي",
+      "name_en": "An Naseem East",
+      "osm_id": 1236703719,
+      "osm_name_en": "An Nasim ash Sharqi",
+      "osm_type": "node"
+    },
+    {
+      "id": "al-andalus",
+      "lat": 24.7445559,
+      "lon": 46.7827182,
+      "name_ar": "الأندلس",
+      "name_en": "Al Andalus",
+      "osm_id": 1236703716,
+      "osm_name_en": "Al Andalus",
+      "osm_type": "node"
+    },
+    {
+      "id": "ash-shifa",
+      "lat": 24.5631207,
+      "lon": 46.6966613,
+      "name_ar": "الشفا",
+      "name_en": "Ash Shifa",
+      "osm_id": 1236703640,
+      "osm_name_en": "Ash Shifa",
+      "osm_type": "node"
+    },
+    {
+      "id": "as-suwaidi",
+      "lat": 24.5911526,
+      "lon": 46.6729634,
+      "name_ar": "السويدي",
+      "name_en": "As Suwaidi",
+      "osm_id": 1236703662,
+      "osm_name_en": "As Suwaydi",
+      "osm_type": "node"
+    },
+    {
+      "id": "al-badiah",
+      "lat": 24.6156185,
+      "lon": 46.6815077,
+      "name_ar": "البديعة",
+      "name_en": "Al Badi'ah",
+      "osm_id": 1236703658,
+      "osm_name_en": "Al Badi`ah",
+      "osm_type": "node"
+    }
+  ],
+  "centre_source": "OpenStreetMap place nodes (name, name:en, coordinates), fetched via the Overpass API on 2026-12-16. Coordinates are the OSM place-node locations, used as approximate area centres. They are not official district boundaries."
+}

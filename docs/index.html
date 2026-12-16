@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riyadh Livability Index — demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; line-height: 1.5; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+  .bar { background: #e8e8e8; height: 0.55rem; width: 90px; }
+  .bar > div { background: #2e7d32; height: 100%; }
+  .cat { font-size: 0.75rem; color: #555; }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem 1.5rem; margin: 1rem 0; }
+  .sliders label { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; }
+  footer { color: #555; font-size: 0.85rem; margin-top: 2rem; }
+  [dir="rtl"] { unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+<h1>Riyadh Livability Index</h1>
+<p>
+  I score 12 areas of Riyadh by counting OpenStreetMap points of interest
+  within 1.5&nbsp;km of each area centre — schools, health care, parks,
+  public transport, food and retail, and culture. Each category is scored
+  0–100 with a cap, then averaged with the weights below. Move the sliders
+  to see how the ranking changes with different priorities.
+</p>
+<p>
+  This is a radius-based proxy, not official district boundaries, and the
+  counts reflect what is mapped in OpenStreetMap, which is incomplete.
+  Snapshot: <span id="snapshot-date"></span>.
+  Full methodology is in the
+  <a href="https://github.com/AlsaidSA/riyadh-livability-api">repository README</a>.
+</p>
+
+<h2>Weights</h2>
+<div class="sliders" id="sliders"></div>
+<button id="reset" type="button">Reset to default weights</button>
+
+<h2>Ranking</h2>
+<table>
+  <thead><tr><th>#</th><th>Area</th><th>Index</th><th>Category scores (count)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<h2>Where the areas are</h2>
+<p class="cat">Simple coordinate plot (longitude →, latitude ↑). No map tiles, so this page works offline.</p>
+<svg id="plot" width="100%" height="320" role="img" aria-label="Coordinate plot of the 12 areas"></svg>
+
+<footer>
+  Data: © OpenStreetMap contributors, available under the
+  <a href="https://www.openstreetmap.org/copyright">Open Database License (ODbL)</a>.
+  Code: MIT. Built by Abdullah Alsaid, Riyadh.
+</footer>
+
+<script>
+const SNAPSHOT = {"metadata": {"generated_at": "2026-12-16", "source": "OpenStreetMap via the Overpass API (https://overpass-api.de)", "license": "ODbL 1.0 — © OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "attribution": "© OpenStreetMap contributors", "radius_m": 1500, "method": "For each area, POIs mapped in OpenStreetMap within the radius of the area centre (an OSM place node) were counted by category. This is a radius-based proxy, not official district boundaries. Counts reflect what is mapped in OSM, which is incomplete and uneven across the city.", "query": "Overpass QL built by riyadh_livability.fetch.build_query; tag mapping in CATEGORY_TAGS in the same module.", "area_centres": "OSM place nodes listed in riyadh_livability/data/areas.json", "is_sample_data": false}, "areas": [{"id": "al-olaya", "lat": 24.693086, "lon": 46.684508, "name_ar": "العليا", "name_en": "Al Olaya", "osm_id": 1236703726, "osm_name_en": "Al `Ulayya", "osm_type": "node", "counts": {"education": 4, "health": 12, "green": 7, "transit": 55, "food_retail": 162, "culture": 2}}, {"id": "al-malaz", "lat": 24.656111, "lon": 46.7275, "name_ar": "الملز", "name_en": "Al Malaz", "osm_id": 1236703619, "osm_name_en": "Al Malazz", "osm_type": "node", "counts": {"education": 5, "health": 8, "green": 6, "transit": 43, "food_retail": 16, "culture": 2}}, {"id": "ad-dirah", "lat": 24.6322924, "lon": 46.7108023, "name_ar": "الديرة", "name_en": "Ad Dirah", "osm_id": 1236703634, "osm_name_en": "Ad Dirah", "osm_type": "node", "counts": {"education": 2, "health": 1, "green": 11, "transit": 69, "food_retail": 29, "culture": 5}}, {"id": "al-muruj", "lat": 24.7577618, "lon": 46.6636732, "name_ar": "المروج", "name_en": "Al Muruj", "osm_id": 1236703829, "osm_name_en": "Al Muruj", "osm_type": "node", "counts": {"education": 6, "health": 2, "green": 6, "transit": 26, "food_retail": 60, "culture": 0}}, {"id": "an-narjis", "lat": 24.8340701, "lon": 46.6801706, "name_ar": "النرجس", "name_en": "An Narjis", "osm_id": 1236703433, "osm_name_en": "An Narjis", "osm_type": "node", "counts": {"education": 2, "health": 2, "green": 3, "transit": 6, "food_retail": 16, "culture": 0}}, {"id": "al-yasmin", "lat": 24.816944, "lon": 46.636111, "name_ar": "الياسمين", "name_en": "Al Yasmin", "osm_id": 1236703400, "osm_name_en": "Al Yasamin", "osm_type": "node", "counts": {"education": 2, "health": 8, "green": 6, "transit": 18, "food_retail": 58, "culture": 0}}, {"id": "qurtubah", "lat": 24.8131751, "lon": 46.732886, "name_ar": "قرطبة", "name_en": "Qurtubah", "osm_id": 1236703407, "osm_name_en": "Qurtubah", "osm_type": "node", "counts": {"education": 2, "health": 0, "green": 3, "transit": 8, "food_retail": 10, "culture": 0}}, {"id": "an-naseem-east", "lat": 24.737778, "lon": 46.840556, "name_ar": "النسيم الشرقي", "name_en": "An Naseem East", "osm_id": 1236703719, "osm_name_en": "An Nasim ash Sharqi", "osm_type": "node", "counts": {"education": 10, "health": 3, "green": 3, "transit": 0, "food_retail": 4, "culture": 0}}, {"id": "al-andalus", "lat": 24.7445559, "lon": 46.7827182, "name_ar": "الأندلس", "name_en": "Al Andalus", "osm_id": 1236703716, "osm_name_en": "Al Andalus", "osm_type": "node", "counts": {"education": 1, "health": 1, "green": 7, "transit": 5, "food_retail": 10, "culture": 0}}, {"id": "ash-shifa", "lat": 24.5631207, "lon": 46.6966613, "name_ar": "الشفا", "name_en": "Ash Shifa", "osm_id": 1236703640, "osm_name_en": "Ash Shifa", "osm_type": "node", "counts": {"education": 2, "health": 0, "green": 3, "transit": 0, "food_retail": 7, "culture": 0}}, {"id": "as-suwaidi", "lat": 24.5911526, "lon": 46.6729634, "name_ar": "السويدي", "name_en": "As Suwaidi", "osm_id": 1236703662, "osm_name_en": "As Suwaydi", "osm_type": "node", "counts": {"education": 17, "health": 1, "green": 5, "transit": 39, "food_retail": 15, "culture": 1}}, {"id": "al-badiah", "lat": 24.6156185, "lon": 46.6815077, "name_ar": "البديعة", "name_en": "Al Badi'ah", "osm_id": 1236703658, "osm_name_en": "Al Badi`ah", "osm_type": "node", "counts": {"education": 2, "health": 2, "green": 8, "transit": 31, "food_retail": 6, "culture": 1}}]};
+const CATEGORIES = ["education", "health", "green", "transit", "food_retail", "culture"];
+const LABELS = {education: "Education", health: "Health", green: "Parks", transit: "Transit", food_retail: "Food & retail", culture: "Culture"};
+const CAPS = {"education": 12, "health": 15, "green": 12, "transit": 50, "food_retail": 100, "culture": 5};
+const DEFAULT_WEIGHTS = {"education": 0.2, "health": 0.2, "green": 0.15, "transit": 0.2, "food_retail": 0.15, "culture": 0.1};
+
+document.getElementById("snapshot-date").textContent = SNAPSHOT.metadata.generated_at;
+
+const slidersEl = document.getElementById("sliders");
+const inputs = {};
+for (const cat of CATEGORIES) {
+  const label = document.createElement("label");
+  label.innerHTML = `<span>${LABELS[cat]} <span class="cat" id="w-${cat}"></span></span>`;
+  const input = document.createElement("input");
+  input.type = "range"; input.min = "0"; input.max = "50"; input.step = "1";
+  input.value = Math.round(DEFAULT_WEIGHTS[cat] * 100);
+  input.addEventListener("input", render);
+  label.appendChild(input);
+  slidersEl.appendChild(label);
+  inputs[cat] = input;
+}
+document.getElementById("reset").addEventListener("click", () => {
+  for (const cat of CATEGORIES) inputs[cat].value = Math.round(DEFAULT_WEIGHTS[cat] * 100);
+  render();
+});
+
+function categoryScore(count, cap) { return 100 * Math.min(count, cap) / cap; }
+
+function render() {
+  const raw = {};
+  let total = 0;
+  for (const cat of CATEGORIES) { raw[cat] = Number(inputs[cat].value); total += raw[cat]; }
+  const weights = {};
+  for (const cat of CATEGORIES) {
+    weights[cat] = total > 0 ? raw[cat] / total : 0;
+    document.getElementById("w-" + cat).textContent = Math.round(weights[cat] * 100) + "%";
+  }
+  const ranked = SNAPSHOT.areas.map(area => {
+    const scores = {};
+    let index = 0;
+    for (const cat of CATEGORIES) {
+      scores[cat] = categoryScore(area.counts[cat] || 0, CAPS[cat]);
+      index += scores[cat] * weights[cat];
+    }
+    return {...area, scores, index};
+  }).sort((a, b) => b.index - a.index || a.name_en.localeCompare(b.name_en));
+
+  document.getElementById("rows").innerHTML = ranked.map((area, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${area.name_en}</strong><br><span dir="rtl" lang="ar">${area.name_ar}</span></td>
+      <td><strong>${area.index.toFixed(1)}</strong></td>
+      <td>${CATEGORIES.map(cat => `
+        <div class="cat">${LABELS[cat]}: ${area.scores[cat].toFixed(0)} (${area.counts[cat]})</div>
+        <div class="bar"><div style="width:${area.scores[cat]}%"></div></div>`).join("")}
+      </td>
+    </tr>`).join("");
+}
+
+function plot() {
+  const svg = document.getElementById("plot");
+  const lons = SNAPSHOT.areas.map(a => a.lon), lats = SNAPSHOT.areas.map(a => a.lat);
+  const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  const W = 920, H = 320, pad = 70;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = SNAPSHOT.areas.map(a => {
+    const x = pad + (a.lon - minLon) / (maxLon - minLon) * (W - 2 * pad);
+    const y = H - pad / 2 - (a.lat - minLat) / (maxLat - minLat) * (H - pad);
+    return `<circle cx="${x}" cy="${y}" r="5" fill="#2e7d32"></circle>
+            <text x="${x + 8}" y="${y + 4}" font-size="12">${a.name_en}</text>`;
+  }).join("");
+}
+
+render();
+plot();
+</script>
+</body>
+</html>
