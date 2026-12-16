@@ -1,5 +1,7 @@
 # Riyadh Livability API
 
+**Live demo:** https://alsaidsa.github.io/riyadh-livability-api/
+
 I live and work in Riyadh, and "which district is good to live in?" is a
 question people answer with opinions. I wanted a version I could inspect:
 open data, a scoring formula I can read in one sitting, and weights I can
